@@ -41,6 +41,8 @@ return {
 
             -- lua-language-server (lazydev injects vim runtime)
             vim.lsp.config("lua_ls", {})
+            vim.lsp.enable("lua_ls")
+
             -- ===== Python LSP =====
             vim.lsp.config("pyright", {
                 before_init = function(_, config)
