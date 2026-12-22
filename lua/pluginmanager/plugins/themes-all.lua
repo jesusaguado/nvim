@@ -10,7 +10,6 @@ return {
       require("catppuccin").setup({
         flavour = "mocha",  -- ultra-dark variant
         integrations = {
-          harpoon = true,
           treesitter = true,
           lsp = true,
         },

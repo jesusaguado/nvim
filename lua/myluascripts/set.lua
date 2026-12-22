@@ -5,6 +5,9 @@ vim.o.relativenumber = true
 -- Highlight the line where the cursor is on
 vim.o.cursorline = true
 
+-- Always show the sign column (bookmarks, git, diagnostics) so text never shifts
+vim.o.signcolumn = "yes"
+
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.o.scrolloff = 10
 
