@@ -1,5 +1,6 @@
 -- PyCharm-style numbered bookmarks (file:line), persisted per git root.
--- The digit is shown in the sign column on the bookmarked line.
+-- The sign column shows "N󰃀" on the bookmarked line, coloured via
+-- MarkSignHL (re-applied on colorscheme change).
 --
 --   <M-1>..<M-9> / <leader>1..9   jump to bookmark N (any file)
 --   <leader>m1..9                 set bookmark N here (moves it if it exists
@@ -11,7 +12,15 @@
 -- 10 groups so that group index == digit (markit numbers groups from 0).
 local bookmarks = {}
 for i = 0, 9 do
-    table.insert(bookmarks, { sign = tostring(i), virt_text = "", annotate = false })
+    -- digit + nf-md-bookmark: the icon separates the digit from the line number
+    table.insert(bookmarks, { sign = i .. "󰃀", virt_text = "", annotate = false })
+end
+
+-- Theme-aware colour for the bookmark sign (DiagnosticWarn, orange/yellow in
+-- most schemes). The row's line number is left untouched.
+local function set_bookmark_highlights()
+    local function fg(name) return vim.api.nvim_get_hl(0, { name = name, link = false }).fg end
+    vim.api.nvim_set_hl(0, "MarkSignHL", { fg = fg("DiagnosticWarn"), bold = true })
 end
 
 -- PyCharm semantics: one line per digit.
@@ -83,6 +92,12 @@ return {
         },
         config = function(_, opts)
             require("markit").setup(opts)
+
+            set_bookmark_highlights()
+            vim.api.nvim_create_autocmd("ColorScheme", {
+                group = vim.api.nvim_create_augroup("BookmarkHighlights", { clear = true }),
+                callback = set_bookmark_highlights,
+            })
 
             for n = 1, 9 do
                 vim.keymap.set("n", "<M-" .. n .. ">", function() jump_bookmark(n) end,
